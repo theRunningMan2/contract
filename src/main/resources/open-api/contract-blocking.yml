@@ -1,0 +1,265 @@
+openapi: 3.0.4
+info:
+  title: OpenAPI блокировки/разблокировки зарплатных договоров
+  description: |-
+    Это сервис, который блокирует и разблокирует договоры по заработной плате. Он имеет только одну точку входа, в которую передается JSON-файла определенного формата.
+
+    Полезные ссылки:
+    - [Репозиторий сервиса блокировки/разблокировки договоров](https://github.com/...)
+#    - [The source API definition for the Pet Store](https://github.com/swagger-api/swagger-petstore/blob/master/src/main/resources/openapi.yaml)
+  contact:
+    name: Gulov Dmitriy
+    email: bagmsg@gmail.com
+    url: https://github.com/...
+  license:
+    name: Apache 2.0
+    url: https://www.apache.org/licenses/LICENSE-2.0.html
+  version: 1.0.12
+servers:
+  - url: http://localhost:8080/api/v1/contract
+tags:
+  - name: contract-block
+    description: Блокируется/разблокируется зарплатный договор
+
+paths:
+  /block:
+    post:
+      tags:
+        - contract-block
+      summary: Метод блокировки/разблокировки зарплатного договора
+      description: Метод предназначен для блокировки/разблокировки зарплатного договора
+      operationId: contractBlock
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Block'
+      responses:
+        '200':
+          description: Подтверждение успешного блокирования/разблокирования договора
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response"
+        '400':
+          description: Некорректные входные данные. Возвращает список атрибутов с ошибками
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response"
+        '5XX':
+          description: Любая неожиданная ошибка сервера
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response"
+components:
+  schemas:
+    Block:
+      type: object
+      required:
+        - requestId
+        - clientId
+        - clientInn
+        - requestType
+        - typeBlockLine
+        - blockReason
+        - products
+      properties:
+        requestId:
+          type: string
+          format: uuid
+          description: Идентификатор запроса
+          pattern: "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"
+          example: 42abcd2b-8b9c-4af9-88f7-0bc180cf74b4
+        requestDate:
+          type: string
+          format: date-time
+          description: Дата запроса
+          example: 2024-11-19T15:00:00Z
+        clientId:
+          type: string
+          description: Идентификатор клиента
+          maxLength: 100
+          example: 87693
+        clientInn:
+          type: string
+          description: ИНН клиента
+          example: 1234567
+        employeeName:
+          type: string
+          description: ФИО клиента
+          example: Иванов Иван Иванович
+        employeePosition:
+          type: string
+          description: Должность клиента
+          example: бухгалтер
+        requestType:
+          type: integer
+          enum:
+            - 1
+            - 2
+          example: 1
+        typeBlockLine:
+          type: integer
+          enum:
+            - 1
+            - 2
+            - 3
+          example: 1
+        blockReason:
+          type: string
+          description: Причина блокировки
+          example: комментарий
+        products:
+          type: array
+          items:
+            type: object
+            required:
+              - productNumber
+              - systemCode
+            properties:
+              productType:
+                type: string
+                description: Тип продукта
+                example: Тип продукта 1
+              productNumber:
+                type: string
+                description: Номер продукта
+                example: product_number_1
+              productDate:
+                type: string
+                format: date-time
+                description: Дата добавления продукта
+                example: 2024-11-19T15:00:00Z
+              systemCode:
+                type: string
+                description: Код продукта в системе
+                example: 1234567890
+              systemName:
+                type: string
+                description: Наименование системы продукта
+                example: WAY4
+              clientId:
+                type: string
+                description: Идентификатор клиента
+                example: 12345
+          example: [
+            productType: Тип продукта,
+            productNumber: product_number_1,
+            productDate: 2024-11-19,
+            systemCode: 1234567890,
+            systemName: WAY4,
+            clientId: 12345
+          ]
+        accounts:
+          type: array
+          items:
+            type: object
+            properties:
+              accountNumber:
+                type: string
+                example: account_number_1
+              systemCode:
+                type: string
+                example: account_system_code_1
+          example: [
+            accountNumber: account_number_1,
+            systemCode: account_system_code_1
+          ]
+        cards:
+          type: array
+          items:
+            type: object
+            properties:
+              cardId:
+                type: string
+                example: card_id_1
+              systemCode:
+                type: string
+                example: card_system_code_1
+          example: [
+            cardId: card_id_1,
+            systemCode: card_system_code_1
+          ]
+    Response:
+      type: object
+      required:
+        - responseId
+        - responseDate
+        - requestId
+        - clientId
+        - products
+      properties:
+        responseId:
+          type: string
+          format: uuid
+          description: Идентификатор ответа
+          pattern: "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"
+          example: 42abcd2b-8b9c-4af9-88f7-0bc180cf74b4
+        responseDate:
+          type: string
+          format: date-time
+          description: Дата формирования ответа
+          example: 2024-11-19T15:00:00Z
+        requestId:
+          type: string
+          format: uuid
+          description: Идентификатор запроса
+          pattern: "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"
+          example: 42abcd2b-8b9c-4af9-88f7-0bc180cf74b4
+        clientId:
+          type: string
+          maxLength: 100
+          example: 54627482
+        products:
+          type: array
+          items:
+            type: object
+            required:
+              - productType
+              - productNumber
+              - systemCode
+              - blockResult
+            properties:
+              productType:
+                type: string
+                example: Тип продукта 1
+              productNumber:
+                type: string
+                example: Номер продукта 1
+              productDate:
+                type: string
+                format: date-time
+                description: Дата добавления продукта
+                example: 2024-11-19T15:00:00Z
+              blockDate:
+                type: string
+                format: date-time
+                description: Дата блокировки/разблокировки продукта
+                example: 2024-11-19T15:00:00Z
+              systemCode:
+                type: string
+                description: Код АБС, или системы, в которой ведется продукт
+                example: 1234567890
+              blockResult:
+                type: string
+                enum:
+                  - SUCCESS
+                  - ERROR
+                example: SUCCESS
+              errorDescription:
+                type: string
+                maxLength: 255
+                description: Описание ошибки
+                example: Неверные входные данные
+          example: [
+            productType: Тип продукта 1,
+            productNumber: Номер продукта 1,
+            productDate: 2024-11-19T15:00:00Z,
+            blockDate: 2024-11-19T15:00:00Z,
+            systemCode: 1234567890,
+            blockResult: SUCCESS,
+            errorDescription: Неверные входные данные
+          ]

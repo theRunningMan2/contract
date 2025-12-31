@@ -1,0 +1,26 @@
+{
+  "responseId": 1,
+  "responseDate": "2024-12-12",
+  "requestId": 1,
+  "clientId": "1",
+  "products": [
+    {
+      "productType": "Наименование продукта 1",
+      "productNumber": "product_number_1",
+      "productDate": "2024-12-20",
+      "blockDate": "2024-12-20",
+      "systemCode": "1234567890",
+      "blockResult": "SUCCESS",
+      "errorDescription": ""
+    },
+    {
+      "productType": "Наименование продукта 2",
+      "productNumber": "product_number_2",
+      "productDate": "2024-12-21",
+      "blockDate": "2024-12-20",
+      "systemCode": "1234567890",
+      "blockResult": "ERROR",
+      "errorDescription": ""
+    }
+  ]
+}

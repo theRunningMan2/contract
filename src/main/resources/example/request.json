@@ -1,0 +1,49 @@
+{
+  "requestId": 1,
+  "requestDate": "2024-12-12",
+  "clientId": "1",
+  "clientInn": "1234567",
+  "employeeName": "Иванов Иван Иванович",
+  "employeePosition": "бухгалтер",
+  "requestType": 1,
+  "typeBlockLine": 1,
+  "blockReason": "комментарий",
+  "products": [
+    {
+      "productType": "Наименование продукта 1",
+      "productNumber": "13424356-5671",
+      "productDate": "2024-12-20",
+      "systemCode": "1234567890",
+      "systemName": "WAY4",
+      "clientId": "12345"
+    },
+    {
+      "productType": "Наименование продукта 2",
+      "productNumber": "078989677896-7462",
+      "productDate": "2024-12-21",
+      "systemCode": "1234567890",
+      "systemName": "WAY4",
+      "clientId": "12345"
+    }
+  ],
+  "accounts": [
+    {
+      "accountNumber": "account_number_1",
+      "systemCode": "account_system_code_1"
+    },
+    {
+      "accountNumber": "account_number_2",
+      "systemCode": "account_system_code_2"
+    }
+  ],
+  "cards": [
+    {
+      "cardId": "card_id_1",
+      "systemCode": "card_system_code_1"
+    },
+    {
+      "cardId": "card_id_2",
+      "systemCode": "card_system_code_2"
+    }
+  ]
+}

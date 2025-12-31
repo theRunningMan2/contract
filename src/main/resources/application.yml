@@ -1,0 +1,40 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;NON_KEYWORDS=user
+    username: sa
+    password:
+    driverClassName: org.h2.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        ddl-auto: none
+    defer-datasource-initialization: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings.trace: false
+      settings.web-allow-others: false
+  sql:
+    init:
+      mode: always
+
+app:
+  security:
+    white-list: /auth/*, /h2-console, /swagger-ui/**, /swagger-resources/*, /v3/api-docs/**, /api/v1/contract/*
+
+# JWT Configuration
+token:
+  signing:
+    key: 53A73E5F1C4E0A2D3B5F2D784E6A1B423D6F247D1F6E5C3A596D635A75327855
+
+application:
+  endpoint:
+    root: api/v1/contract
+
+logging:
+  level:
+    org.springframework.security: trace
